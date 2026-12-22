@@ -1,9 +1,8 @@
-
 function formatter() {
     this.format = function(hexx) {
-        
-        var hex = hexx.toString(); //force conversion
-        if (hex == null || hex == undefined) return '';
+        if (hexx == null) return '';
+
+        var hex = hexx.toString().replace(/^0x/i, ''); //force conversion, strip prefix
 
         var str = '';
         for (var i = 0; i < hex.length; i += 2)
