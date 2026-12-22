@@ -3,22 +3,18 @@ function formatter() {
         if (isNaN(param)) return param;
 
         let diffi = param.toString();
+        const sign = diffi.startsWith('-') ? '-' : '';
+        const digits = diffi.replace(/^[+-]/, '').split('.')[0];
 
-        if(diffi.length < 5)
+        if (digits.length < 5)
             return diffi;
 
-        if(diffi.length < 7)
-            return (diffi/10**3).toFixed(3) + " K";
+        const units = ['', 'K', 'M', 'G', 'T', 'P', 'E', 'Z', 'Y'];
+        const exponent = Math.min(Math.floor((digits.length - 1) / 3), units.length - 1);
+        const headLength = digits.length - exponent * 3;
+        const scaled = Number(digits.slice(0, headLength) + '.' + digits.slice(headLength));
 
-        if(diffi.length < 10)
-            return (diffi/10**6).toFixed(3) + " M";
-
-        if(diffi.length < 13)
-            return (diffi/10**9).toFixed(3) + " G";
-
-        if(diffi.length < 16)
-            return (diffi/10**12).toFixed(3) + " T";
-
+        return sign + scaled.toFixed(3) + ' ' + units[exponent];
     }
 }
 
